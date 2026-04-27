@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luces Rítmicas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g'><stop offset='0%25' stop-color='%23ff0080'/><stop offset='100%25' stop-color='%237b2ff7'/></radialGradient></defs><circle cx='50' cy='50' r='50' fill='url(%23g)'/><text y='72' x='50' text-anchor='middle' font-size='58'>🎵</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <canvas id="canvas"></canvas>
+
+  <!-- Pantalla de inicio -->
+  <div id="overlay">
+    <h1>Luces Ritmicas</h1>
+    <p>Escucha el ambiente y genera luces sincronizadas con la musica en tiempo real</p>
+    <button id="btnStart">Activar Microfono</button>
+  </div>
+
+  <!-- BPM display (esquina superior derecha) -->
+  <div id="bpmDisplay">
+    <div class="bpm-val">
+      <span id="beatDot"></span>
+      <span id="bpmVal">--</span>
+    </div>
+    <div class="bpm-label">BPM</div>
+  </div>
+
+  <!-- Barra de controles (parte inferior) -->
+  <div id="controls">
+    <button class="mode-btn active" data-mode="pulso">Pulso</button>
+    <button class="mode-btn" data-mode="espectro">Espectro</button>
+    <button class="mode-btn" data-mode="strobo">Strobo</button>
+    <button class="mode-btn" data-mode="galaxia">Galaxia</button>
+    <button class="mode-btn" data-mode="plasma">Plasma</button>
+    <button class="mode-btn" data-mode="laser">Laser</button>
+
+    <div class="divider"></div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Sens</span>
+      <input type="range" id="sliderSens" min="1.05" max="2.2" step="0.05" value="1.2">
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Brillo</span>
+      <input type="range" id="sliderBright" min="0.2" max="1" step="0.05" value="0.9">
+    </div>
+
+    <div class="divider"></div>
+
+    <button id="btnStop">Detener</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

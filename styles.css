@@ -1,0 +1,243 @@
+/* ═══════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+}
+
+#canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ═══════════════════════════════════════════
+   OVERLAY INICIAL
+═══════════════════════════════════════════ */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  gap: 16px;
+  transition: opacity 0.6s;
+}
+
+#overlay h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(135deg, #ff0080, #7b2ff7, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+}
+
+#overlay p {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 1rem;
+  text-align: center;
+  max-width: 340px;
+  line-height: 1.6;
+}
+
+#btnStart {
+  margin-top: 12px;
+  padding: 16px 52px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff0080, #7b2ff7);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 40px rgba(123, 47, 247, 0.55);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#btnStart:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 60px rgba(123, 47, 247, 0.9);
+}
+
+/* ═══════════════════════════════════════════
+   BPM DISPLAY
+═══════════════════════════════════════════ */
+#bpmDisplay {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: right;
+  z-index: 100;
+  pointer-events: none;
+  display: none;
+}
+
+#bpmDisplay .bpm-val {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+#bpmDisplay .bpm-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+#beatDot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  margin-right: 6px;
+  vertical-align: middle;
+  opacity: 0;
+  transition: opacity 0.05s;
+}
+
+/* ═══════════════════════════════════════════
+   PANEL DE CONTROLES
+═══════════════════════════════════════════ */
+#controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(8, 8, 12, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 24px;
+  padding: 14px 22px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  z-index: 100;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: calc(100vw - 32px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+#controls.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: all;
+}
+
+/* ── Botones de modo ── */
+.mode-btn {
+  padding: 8px 15px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.mode-btn:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.mode-btn.active {
+  background: linear-gradient(135deg, #ff0080, #7b2ff7);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 0 18px rgba(123, 47, 247, 0.55);
+}
+
+/* ── Separador vertical ── */
+.divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+/* ── Grupos de sliders ── */
+.ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrl-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 88px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff0080, #7b2ff7);
+  box-shadow: 0 0 8px rgba(123, 47, 247, 0.8);
+  cursor: pointer;
+}
+
+/* ── Botón detener ── */
+#btnStop {
+  padding: 8px 15px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 70, 70, 0.35);
+  background: transparent;
+  color: rgba(255, 70, 70, 0.75);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+#btnStop:hover {
+  background: rgba(255, 70, 70, 0.12);
+  color: #ff5050;
+}
